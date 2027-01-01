@@ -10,7 +10,7 @@ namespace OCA\ZammadBot\Migration;
 
 use Closure;
 use OCP\DB\ISchemaWrapper;
-use OCP\DB\Types;
+use OCP\DB\Schema\ColumnType;
 use OCP\Migration\IOutput;
 use OCP\Migration\SimpleMigrationStep;
 
@@ -30,29 +30,29 @@ class Version1000Date20260920103000 extends SimpleMigrationStep {
 		}
 
 		$table = $schema->createTable('zammad_bot_notified');
-		$table->addColumn('id', Types::BIGINT, [
+		$table->addColumn('id', ColumnType::Bigint, [
 			'autoincrement' => true,
 			'notnull' => true,
 			'length' => 20,
 		]);
-		$table->addColumn('ticket_id', Types::BIGINT, [
+		$table->addColumn('ticket_id', ColumnType::Bigint, [
 			'notnull' => true,
 			'length' => 20,
 		]);
-		$table->addColumn('tag', Types::STRING, [
+		$table->addColumn('tag', ColumnType::String, [
 			'notnull' => true,
 			'length' => 255,
 		]);
 		// Hashed so the unique index stays within the key length limit of MySQL.
-		$table->addColumn('tag_hash', Types::STRING, [
+		$table->addColumn('tag_hash', ColumnType::String, [
 			'notnull' => true,
 			'length' => 40,
 		]);
-		$table->addColumn('token', Types::STRING, [
+		$table->addColumn('token', ColumnType::String, [
 			'notnull' => true,
 			'length' => 64,
 		]);
-		$table->addColumn('notified_at', Types::BIGINT, [
+		$table->addColumn('notified_at', ColumnType::Bigint, [
 			'notnull' => true,
 			'length' => 20,
 			'default' => 0,

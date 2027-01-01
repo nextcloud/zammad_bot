@@ -20,7 +20,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\Question;
 
 class Configure extends Command {
-	private const GENERATED_SECRET_LENGTH = 64;
+	private const int GENERATED_SECRET_LENGTH = 64;
 
 	public function __construct(
 		protected Config $config,
@@ -121,14 +121,14 @@ class Configure extends Command {
 
 		$severities = $input->getOption('escalation-severities');
 		if ($severities !== null) {
-			$this->config->setEscalationSeverities(array_filter(array_map('trim', explode(',', (string)$severities))));
+			$this->config->setEscalationSeverities(array_filter(array_map(trim(...), explode(',', (string)$severities))));
 			$output->writeln('<info>Escalation severities saved</info>');
 			$changed = true;
 		}
 
 		$groups = $input->getOption('confidential-groups');
 		if ($groups !== null) {
-			$this->config->setConfidentialGroups(array_filter(array_map('trim', explode(',', (string)$groups))));
+			$this->config->setConfidentialGroups(array_filter(array_map(trim(...), explode(',', (string)$groups))));
 			$output->writeln('<info>Confidential groups saved</info>');
 			$changed = true;
 		}

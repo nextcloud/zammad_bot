@@ -21,11 +21,11 @@ use OCP\Security\ISecureRandom;
  * `responseonly://` bot that may post but is never invoked itself.
  */
 class TalkService {
-	private const CONNECT_TIMEOUT = 5;
-	private const TIMEOUT = 10;
+	private const int CONNECT_TIMEOUT = 5;
+	private const int TIMEOUT = 10;
 
 	/** Talk requires at least 32 characters of randomness in the signature seed. */
-	private const RANDOM_LENGTH = 64;
+	private const int RANDOM_LENGTH = 64;
 
 	public function __construct(
 		protected IClientService $clientService,

@@ -51,7 +51,7 @@ class NotificationMapperTest extends TestCase {
 			->where($query->expr()->eq('ticket_id', $query->createNamedParameter($ticketId)))
 			->andWhere($query->expr()->eq('tag_hash', $query->createNamedParameter(sha1($tag))));
 		$result = $query->executeQuery();
-		$row = $result->fetch();
+		$row = $result->fetchAssociative();
 		$result->closeCursor();
 		return $row === false ? null : (int)$row['notified_at'];
 	}
