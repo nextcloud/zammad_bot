@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace OCA\ZammadBot\Model;
 
 use OCP\AppFramework\Db\Entity;
-use OCP\DB\Types;
+use OCP\DB\Schema\ColumnType;
 
 /**
  * @method void setTicketId(int $ticketId)
@@ -31,10 +31,10 @@ class Notification extends Entity {
 	protected int $notifiedAt = 0;
 
 	public function __construct() {
-		$this->addType('ticketId', Types::BIGINT);
-		$this->addType('tag', Types::STRING);
-		$this->addType('tagHash', Types::STRING);
-		$this->addType('token', Types::STRING);
-		$this->addType('notifiedAt', Types::BIGINT);
+		$this->addType('ticketId', ColumnType::Bigint);
+		$this->addType('tag', ColumnType::String);
+		$this->addType('tagHash', ColumnType::String);
+		$this->addType('token', ColumnType::String);
+		$this->addType('notifiedAt', ColumnType::Bigint);
 	}
 }

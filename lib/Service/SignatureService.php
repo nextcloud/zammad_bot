@@ -19,7 +19,7 @@ use Psr\Log\LoggerInterface;
 class SignatureService {
 	public const HEADER = 'x-hub-signature';
 
-	private const PREFIX = 'sha1=';
+	private const string PREFIX = 'sha1=';
 
 	public function __construct(
 		protected Config $config,

@@ -19,7 +19,7 @@ use OCP\AppFramework\Services\IAppConfig;
  */
 class Config {
 	/** Conversation tokens as accepted by Talk's bot routes. */
-	private const TOKEN_REGEX = '/^[a-z0-9]{4,30}$/';
+	private const string TOKEN_REGEX = '/^[a-z0-9]{4,30}$/';
 
 	public function __construct(
 		protected IAppConfig $appConfig,
